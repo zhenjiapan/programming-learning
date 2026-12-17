@@ -1,0 +1,179 @@
+\documentclass[draftclsnofoot,onecolumn]{IEEEtran}
+
+\usepackage[square,sort,comma,numbers]{natbib}
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{fvextra}
+\usepackage{url}
+%\usepackage{mathrsfs,breqn,dsfont}
+%\usepackage{amsthm}
+\usepackage{natbib}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{pgfplots}
+\usepackage{filecontents}
+\usepackage{bm}
+\usepackage{graphics}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{epstopdf}
+\usetikzlibrary{arrows}
+\usetikzlibrary{positioning,arrows,shapes,chains,fit,scopes}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usepackage{multido}
+\usepackage{pstricks}
+\usepackage{mwe} % new package from Martin scharrer
+\usepackage{caption}
+\usepackage{subfigure}
+\usepackage{mathtools}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{amsthm}
+
+\usepackage{listings}
+\RequirePackage{listings}
+\RequirePackage{xcolor}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+  frame=tb,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  framerule=1pt,
+  rulecolor=\color{gray!35},
+  backgroundcolor=\color{gray!5},
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{mauve},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3,
+}
+
+\DeclareMathOperator{\diag}{diag}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{example}{Example}
+\newtheorem{exercise}{Question}
+\newtheorem*{problem}{Assignment}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\hP}{\widehat{P}}
+\newcommand{\trans}{^{\mathrm T}}
+\newcommand{\frakM}{\mathfrak{M}}
+\newcommand{\diff}{\,\mathrm{d}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand\inner[2]{\langle #1, #2 \rangle}
+\DeclarePairedDelimiterX{\inp}[2]{\langle}{\rangle}{#1, #2}
+
+\begin{document}
+
+\title{
+AIE1901 Assignment 3: Practices in Optimization
+}
+\author{\textit{Due date: 11:59 PM, Wednesday, November 18, 2026.}\\
+}
+
+\maketitle
+
+%\vspace{-6em}
+\textbf{Remark: }{
+\begin{enumerate}
+    \item
+    It is okay to use LLM (such as ORLM, DeepSeek) to help you generate the answer, but it is optional.
+    \item 
+    Attach the computer code, prompt you to use in your submission.
+    \item
+    Please download \texttt{cvxpy} and \texttt{coptpy} packages into your own computer environment or Google colab environment
+\end{enumerate}
+}
+
+
+
+\begin{exercise}
+A campus canteen wants to select the least expensive combination of five foods for one meal. The number of portions of each food must be nonnegative, and fractional portions are allowed. For food rice, tofu, beans, vegetables, yogurt, the cost per portion are: $(1.20, 2.00, 1.50, 0.80, 1.10)$; the energy (unit: kcal) per portion are: $(200, 140, 120, 50, 100)$; the protein (unit: g) per portion are: $(4, 14, 8, 3, 10)$; the fiber (unit: g) per portion are: $(1, 2, 7, 4, 0)$; the fat (unit: g) per portion are: $(0.5, 8, 1, 0.5, 2)$; the maximum portions are: $(2, 2, 2, 3, 2)$. The meal must provide between 500 and 650~kcal, at least 35~g of protein, at least 12~g of fiber, and at most 18~g of fat. Each food is subject to its stated portion limit. 
+\begin{enumerate}[label=(\alph*)]
+\item Define the decision variables and formulate an optimization model that
+minimizes the total meal cost while satisfying all nutritional requirements and
+portion limits.
+\item Solve the model using \texttt{cvxpy} or \texttt{coptpy}. Report the number of portions of each food and the
+minimum total cost.
+\item Increase the minimum protein requirement from 35~g to 45~g, leaving all other data and requirements unchanged. Solve the modified model and compare the optimal meal and total cost with your answers in part~(b).
+\end{enumerate}
+\hfill{(30 points)}
+\end{exercise}
+
+
+\begin{proof}[Solution]
+Type your solution here.
+\end{proof}
+
+\clearpage
+
+
+\begin{exercise}
+A relief agency ships a divisible supply from three depots to four shelters. Quantities are measured in tonnes. Each shelter must receive exactly its stated demand. A depot may retain unused stock without incurring a storage cost. Shipments are nonnegative and may be fractional. Depot A has stock (unit: tonnes) 45, with transportation costs to shelter 1, 2, 3, 4 per tonne as (4, 6, 8, 9). Depot B has stock 40, with transportation costs to shelter 1, 2, 3, 4 per tonne as (5, 4, 3, 7). Depot C has stock 35, with transportation costs to shelter 1, 2, 3, 4 per tonne as (9, 7, 4, 3). The demands of shelter 1, 2, 3, 4 are 30, 25, 35, 20. All shipments are nonnegative and continuous. The transportation costs are measured in \emph{million dollars per tonne}.
+
+For parts~(a) and~(b), there are no additional route capacity limits.
+
+\begin{enumerate}[label=(\alph*)]
+\item Define the shipment variables and formulate an optimization model that minimizes total transportation cost. Account for depot stocks, exact shelter demands, and the possibility of retaining unused stock.
+\item Solve the model. Report the optimal shipment solution, the unused stock at each depot, and the minimum transportation cost.
+\item Add the constraint that the route from depot~B to shelter~3 can carry at most 20~tonnes over the planning horizon. All other data and constraints remain unchanged. Solve the modified model and explain whether the optimal shipment plan or total transportation cost changes.
+\end{enumerate}
+\hfill{(40 points)}
+\end{exercise}
+\begin{proof}[Solution]
+Type your solution here.
+\end{proof}
+\clearpage
+
+
+
+
+\begin{exercise}
+A planner must locate one emergency service station to minimize the maximum distance from the station to five neighborhoods. Use Euclidean distance, and measure all coordinates and distances in kilometers. The location of five neighborhoods are $(0,0), (8,0), (7,6), (1,5), (3,2)$. 
+
+For two points $x=(x_1,x_2)$ and $y=(y_1,y_2)$, their Euclidean distance is
+\[
+  \|x-y\|_2=\sqrt{(x_1-y_1)^2+(x_2-y_2)^2}.
+\]
+The station location $z=(z_1,z_2)$ is continuous and must lie in the rectangle
+\[
+  0\le z_1\le10,\qquad 0\le z_2\le8.
+\]
+
+\begin{enumerate}[label=(\alph*)]
+\item Formulate an optimization model that minimizes the maximum Euclidean distance from the station to the five neighborhoods, subject to the location restrictions.
+\item Solve the model. Report the optimal station coordinates, the minimum maximum distance in kilometers, and \emph{all} neighborhoods attaining that distance. 
+\item Add the zoning restriction $z_1\le3$, retaining all other location restrictions. Solve the modified model and compare the station location, minimum maximum distance, and farthest neighborhoods with your answers in part~(b).
+\end{enumerate}
+\hfill{(30 points)}
+\end{exercise}
+
+
+\begin{proof}[Solution]
+Type your solution here.
+\end{proof}
+
+
+
+
+
+\end{document}
